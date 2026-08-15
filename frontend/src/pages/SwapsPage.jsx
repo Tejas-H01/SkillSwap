@@ -171,15 +171,25 @@ function ChatModal({ swap, onClose, currentUserId }) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const chatEndRef = React.useRef(null);
+  const messagesContainerRef = React.useRef(null);
+  const lastScrollRef = React.useRef(true);
 
   const otherUsername = swap.sender_id === currentUserId ? swap.receiver_username : swap.sender_username;
 
   useEffect(() => {
-    fetchConversation();
+    fetchConversation(); // Initial fetch
+
+    const interval = setInterval(() => {
+      fetchConversation();
+    }, 3000);
+
+    return () => clearInterval(interval);
   }, [swap.id]);
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (lastScrollRef.current) {
+      chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
   }, [messages]);
 
   const fetchConversation = async () => {
@@ -193,6 +203,12 @@ function ChatModal({ swap, onClose, currentUserId }) {
     }
   };
 
+  const handleScroll = (e) => {
+    const container = e.currentTarget;
+    const isNearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 100;
+    lastScrollRef.current = isNearBottom;
+  };
+
   const handleSend = async (e) => {
     e.preventDefault();
     if (!newMessage.trim() || sending) return;
@@ -204,6 +220,7 @@ function ChatModal({ swap, onClose, currentUserId }) {
       });
       setMessages([...messages, res.data]);
       setNewMessage('');
+      lastScrollRef.current = true;
     } catch (err) {
       alert('Error sending message.');
     } finally {
@@ -233,7 +250,11 @@ function ChatModal({ swap, onClose, currentUserId }) {
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-4 bg-slate-50 flex flex-col gap-3">
+        <div 
+          ref={messagesContainerRef}
+          onScroll={handleScroll}
+          className="flex-1 overflow-y-auto p-4 bg-slate-50 flex flex-col gap-3"
+        >
           {loading ? (
             <div className="flex justify-center py-8"><RefreshCw className="h-5 w-5 animate-spin text-slate-400" /></div>
           ) : messages.length === 0 ? (
