@@ -183,3 +183,59 @@ class Rating(Base):
     swap: Mapped["SwapRequest"] = relationship("SwapRequest", back_populates="ratings")
     reviewer: Mapped["User"] = relationship("User", foreign_keys=[reviewer_id])
     reviewee: Mapped["User"] = relationship("User", foreign_keys=[reviewee_id])
+
+
+class Conversation(Base):
+    __tablename__ = "conversations"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    swap_id: Mapped[int] = mapped_column(
+        ForeignKey("swap_requests.id", ondelete="CASCADE"),
+        nullable=False,
+        unique=True
+    )
+    created_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=get_utc_now,
+        nullable=False
+    )
+    updated_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=get_utc_now,
+        onupdate=get_utc_now,
+        nullable=False
+    )
+
+    # Relationships
+    swap: Mapped["SwapRequest"] = relationship("SwapRequest")
+    messages: Mapped[list["Message"]] = relationship(
+        "Message",
+        back_populates="conversation",
+        cascade="all, delete-orphan",
+        order_by="Message.created_at"
+    )
+
+
+class Message(Base):
+    __tablename__ = "messages"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    conversation_id: Mapped[int] = mapped_column(
+        ForeignKey("conversations.id", ondelete="CASCADE"),
+        nullable=False
+    )
+    sender_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False
+    )
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=get_utc_now,
+        nullable=False
+    )
+
+    # Relationships
+    conversation: Mapped["Conversation"] = relationship("Conversation", back_populates="messages")
+    sender: Mapped["User"] = relationship("User")
+

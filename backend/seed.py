@@ -4,6 +4,8 @@ from app.models import User, UserSkill
 from app.modules.auth.services.password_service import PasswordService
 
 def seed_data():
+    # Ensure tables are created first
+    Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
         # Check if users already seeded

@@ -2,7 +2,7 @@ import psycopg2
 from psycopg2.extensions import ISOLATION_LEVEL_AUTOCOMMIT
 
 try:
-    conn = psycopg2.connect("postgresql://postgres:postgres@localhost:5432/postgres")
+    conn = psycopg2.connect(user="postgres", password="postgres", host="127.0.0.1", port=5432, database="postgres")
     conn.set_isolation_level(ISOLATION_LEVEL_AUTOCOMMIT)
     cursor = conn.cursor()
     cursor.execute("SELECT 1 FROM pg_catalog.pg_database WHERE datname = 'skillswap';")
