@@ -31,47 +31,43 @@ export default function Navbar() {
             </Link>
 
             {/* Nav links */}
-            <div className="hidden sm:ml-8 sm:flex sm:space-x-4 items-center">
+            <div className="hidden sm:ml-8 sm:flex sm:space-x-2 items-center">
               <Link
                 to="/home"
-                className={`px-3 py-2 rounded-md text-sm font-semibold transition-colors ${
-                  isActive('/home')
-                    ? 'bg-slate-100 text-indigo-700'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-                }`}
+                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 ${isActive('/home')
+                    ? 'bg-indigo-50 text-indigo-700 shadow-sm border border-indigo-100/50'
+                    : 'text-slate-650 hover:text-slate-900 hover:bg-slate-100/60'
+                  }`}
               >
-                Browse
+                Discover
               </Link>
               <Link
                 to="/swaps"
-                className={`px-3 py-2 rounded-md text-sm font-semibold transition-colors ${
-                  isActive('/swaps')
-                    ? 'bg-slate-100 text-indigo-700'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-                }`}
+                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 ${isActive('/swaps')
+                    ? 'bg-indigo-50 text-indigo-700 shadow-sm border border-indigo-100/50'
+                    : 'text-slate-650 hover:text-slate-900 hover:bg-slate-100/60'
+                  }`}
               >
                 My Swaps
               </Link>
               <Link
                 to="/profile"
-                className={`px-3 py-2 rounded-md text-sm font-semibold transition-colors ${
-                  isActive('/profile')
-                    ? 'bg-slate-100 text-indigo-700'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-                }`}
+                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 ${isActive('/profile')
+                    ? 'bg-indigo-50 text-indigo-700 shadow-sm border border-indigo-100/50'
+                    : 'text-slate-650 hover:text-slate-900 hover:bg-slate-100/60'
+                  }`}
               >
-                My Profile
+                Profile
               </Link>
               {user.is_admin && (
                 <Link
                   to="/admin"
-                  className={`px-3 py-2 rounded-md text-sm font-semibold flex items-center space-x-1 transition-colors ${
-                    isActive('/admin')
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold flex items-center space-x-1 transition-all duration-200 ${isActive('/admin')
                       ? 'bg-red-50 text-red-700 border border-red-100'
-                      : 'text-red-600 hover:text-red-700 hover:bg-red-50'
-                  }`}
+                      : 'text-red-600 hover:text-red-700 hover:bg-red-50/60'
+                    }`}
                 >
-                  <ShieldAlert className="h-4 w-4" />
+                  <ShieldAlert className="h-3.5 w-3.5" />
                   <span>Admin</span>
                 </Link>
               )}

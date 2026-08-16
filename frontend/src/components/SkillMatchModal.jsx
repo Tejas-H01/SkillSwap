@@ -51,46 +51,92 @@ export default function SkillMatchModal({ isOpen, onClose, match, onSuccess }) {
               )}
             </div>
 
+            {/* Match score Ring */}
+            <div className="flex flex-col items-center justify-center py-2">
+              <div className="relative flex items-center justify-center">
+                <svg className="w-20 h-20 transform -rotate-90">
+                  <circle
+                    cx="40"
+                    cy="40"
+                    r="34"
+                    stroke="#F3F4F6"
+                    strokeWidth="6"
+                    fill="transparent"
+                  />
+                  <circle
+                    cx="40"
+                    cy="40"
+                    r="34"
+                    stroke="#6366F1"
+                    strokeWidth="6"
+                    fill="transparent"
+                    strokeDasharray={2 * Math.PI * 34}
+                    strokeDashoffset={2 * Math.PI * 34 * (1 - match_score / 10)}
+                    className="transition-all duration-1000 ease-out"
+                  />
+                </svg>
+                <div className="absolute flex flex-col items-center justify-center">
+                  <span className="text-lg font-black text-slate-900">{match_score * 10}%</span>
+                  <span className="text-[8px] font-bold text-indigo-500 uppercase tracking-widest">Match</span>
+                </div>
+              </div>
+            </div>
+
             {/* Reciprocal match visualization */}
-            <div className="bg-indigo-50 rounded-xl p-5 border border-indigo-100">
-              <div className="text-center font-extrabold text-indigo-700 text-xs uppercase tracking-wider mb-4">
-                Reciprocal Match Details
-              </div>
-
-              <div className="grid grid-cols-5 items-center gap-2">
+            <div className="bg-indigo-50/50 rounded-2xl p-5 border border-indigo-100/50">
+              <div className="grid grid-cols-5 items-center gap-2 mb-4">
                 <div className="col-span-2 text-center">
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">YOU</span>
-                  <div className="space-y-1">
-                    <span className="text-xs font-bold text-indigo-600 block">Teach</span>
-                    {skills_i_teach_them.map((s) => (
-                      <span key={s} className="inline-block bg-white text-slate-800 px-2.5 py-1 rounded-md text-xs font-bold shadow-sm border border-slate-200">{s}</span>
-                    ))}
-                  </div>
+                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-1">YOU</span>
                 </div>
-
-                <div className="col-span-1 flex justify-center text-indigo-500">
-                  <ArrowRightLeft className="h-6 w-6" />
-                </div>
-
+                <div className="col-span-1 flex justify-center text-indigo-500 font-bold">↔</div>
                 <div className="col-span-2 text-center">
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">{user.name || user.username}</span>
-                  <div className="space-y-1">
-                    <span className="text-xs font-bold text-purple-600 block">Teaches</span>
-                    {skills_they_teach_me.map((s) => (
-                      <span key={s} className="inline-block bg-white text-slate-800 px-2.5 py-1 rounded-md text-xs font-bold shadow-sm border border-slate-200">{s}</span>
-                    ))}
-                  </div>
+                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-1">{user.name || user.username}</span>
                 </div>
               </div>
 
-              <div className="mt-4 border-t border-indigo-100 pt-3 space-y-1">
-                <div className="flex items-center space-x-2 text-xs font-semibold text-slate-700">
-                  <span className="text-emerald-500">✓</span>
-                  <span>They can teach what you want to learn: <span className="font-extrabold">{skills_they_teach_me.join(', ')}</span></span>
+              <div className="space-y-4">
+                <div className="grid grid-cols-5 items-center gap-2 bg-white/70 p-3 rounded-xl border border-slate-100">
+                  <div className="col-span-2 text-center space-y-1">
+                    <span className="text-[10px] font-bold text-indigo-650 block uppercase">YOU TEACH</span>
+                    <div className="flex flex-col gap-1 items-center">
+                      {skills_i_teach_them.map((s) => (
+                        <span key={s} className="inline-block bg-indigo-50 text-indigo-800 px-2 py-0.5 rounded text-[10px] font-bold border border-indigo-100/30">{s}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="col-span-1 flex justify-center text-indigo-300">
+                    <span>→</span>
+                  </div>
+                  <div className="col-span-2 text-center space-y-1">
+                    <span className="text-[10px] font-bold text-purple-600 block uppercase font-extrabold">THEY WANT</span>
+                    <div className="flex flex-col gap-1 items-center">
+                      {skills_i_teach_them.map((s) => (
+                        <span key={s} className="inline-block bg-purple-50 text-purple-800 px-2 py-0.5 rounded text-[10px] font-bold border border-purple-100/30">{s}</span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-                <div className="flex items-center space-x-2 text-xs font-semibold text-slate-700">
-                  <span className="text-emerald-500">✓</span>
-                  <span>You can teach what they want to learn: <span className="font-extrabold">{skills_i_teach_them.join(', ')}</span></span>
+
+                <div className="grid grid-cols-5 items-center gap-2 bg-white/70 p-3 rounded-xl border border-slate-100">
+                  <div className="col-span-2 text-center space-y-1">
+                    <span className="text-[10px] font-bold text-purple-600 block uppercase font-extrabold">YOU WANT</span>
+                    <div className="flex flex-col gap-1 items-center">
+                      {skills_they_teach_me.map((s) => (
+                        <span key={s} className="inline-block bg-purple-50 text-purple-800 px-2 py-0.5 rounded text-[10px] font-bold border border-purple-100/30">{s}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="col-span-1 flex justify-center text-purple-300">
+                    <span>←</span>
+                  </div>
+                  <div className="col-span-2 text-center space-y-1">
+                    <span className="text-[10px] font-bold text-indigo-650 block uppercase">THEY TEACH</span>
+                    <div className="flex flex-col gap-1 items-center">
+                      {skills_they_teach_me.map((s) => (
+                        <span key={s} className="inline-block bg-indigo-50 text-indigo-850 px-2 py-0.5 rounded text-[10px] font-bold border border-indigo-100/30">{s}</span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

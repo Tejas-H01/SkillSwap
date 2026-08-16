@@ -13,7 +13,7 @@ export default function HomePage() {
   const [searchAvailability, setSearchAvailability] = useState('');
   const [loadingMatches, setLoadingMatches] = useState(true);
   const [loadingUsers, setLoadingUsers] = useState(true);
-  
+
   const [selectedMatch, setSelectedMatch] = useState(null);
   const [matchModalOpen, setMatchModalOpen] = useState(false);
 
@@ -38,7 +38,7 @@ export default function HomePage() {
       const params = {};
       if (searchSkill) params.skill = searchSkill;
       if (searchAvailability) params.availability = searchAvailability;
-      
+
       const res = await axios.get('/users/', { params });
       setUsers(res.data);
     } catch (err) {
@@ -65,7 +65,7 @@ export default function HomePage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
-      
+
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-lg shadow-xl z-50 text-sm font-semibold transition-all animate-in fade-in slide-in-from-bottom-5">
@@ -96,21 +96,20 @@ export default function HomePage() {
         {loadingMatches ? (
           <div className="flex space-x-4 overflow-x-auto pb-4">
             {[1, 2, 3].map((n) => (
-              <div key={n} className="flex-shrink-0 w-80 bg-white border border-slate-200 rounded-2xl p-5 h-44 animate-pulse" />
+              <div key={n} className="flex-shrink-0 w-80 bg-white border border-slate-200 rounded-2xl p-5 h-64 animate-pulse" />
             ))}
           </div>
         ) : matches.length > 0 ? (
-          <div className="flex space-x-5 overflow-x-auto pb-4 scroll-smooth">
-            {matches.map((match) => (
+          <div className="flex space-x-5 overflow-x-auto pb-6 pt-2 scroll-smooth">
+            {matches.map((match, idx) => (
               <div
                 key={match.user.id}
                 onClick={() => {
                   setSelectedMatch(match);
                   setMatchModalOpen(true);
                 }}
-                className="flex-shrink-0 w-96 bg-white border border-slate-200 rounded-2xl p-5 hover:border-indigo-400 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between h-48 select-none"
+                className={`flex-shrink-0 w-80 premium-card p-6 select-none cursor-pointer flex flex-col justify-between h-72 stagger-${idx % 4} rounded-2xl`}
               >
-
                 {/* Header */}
                 <div className="flex justify-between items-start">
                   <div className="flex items-center space-x-3">
@@ -118,34 +117,41 @@ export default function HomePage() {
                       {match.user.name ? match.user.name[0].toUpperCase() : match.user.username[0].toUpperCase()}
                     </div>
                     <div>
-                      <h4 className="font-extrabold text-slate-900 leading-tight">{match.user.name || match.user.username}</h4>
-                      <span className="text-xs text-slate-500 font-semibold">{match.user.location || "Location unlisted"}</span>
+                      <h4 className="font-extrabold text-sm text-slate-900 leading-tight">{match.user.name || match.user.username}</h4>
+                      <span className="text-[10px] text-slate-500 font-semibold">{match.user.location || "Location unlisted"}</span>
                     </div>
                   </div>
-                  <div className="flex items-center space-x-1 text-amber-500 text-sm font-bold">
-                    <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-                    <span>{match.user.average_rating > 0 ? match.user.average_rating : "N/A"}</span>
+                  <div className="flex items-center space-x-1 text-amber-500 text-xs font-bold bg-amber-50 border border-amber-100 px-2 py-0.5 rounded-full">
+                    <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                    <span>{match.user.average_rating > 0 ? match.user.average_rating.toFixed(1) : "N/A"}</span>
                   </div>
                 </div>
 
-                {/* Skills Preview */}
-                <div className="space-y-1.5 py-3">
-                  <div className="text-xs text-slate-600 flex items-center space-x-1.5 overflow-hidden">
-                    <span className="font-extrabold text-indigo-600 flex-shrink-0">Offers →</span>
-                    <span className="truncate font-semibold">{match.user.skills_offered.join(', ')}</span>
+                {/* Match Mapping Visualization */}
+                <div className="py-2 space-y-2 border-t border-b border-slate-100/80 my-3">
+                  <div className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">YOU TEACH</div>
+                  <div className="flex flex-wrap gap-1">
+                    {match.skills_i_teach_them.slice(0, 2).map((s) => (
+                      <span key={s} className="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-md text-[10px] font-bold">{s}</span>
+                    ))}
                   </div>
-                  <div className="text-xs text-slate-600 flex items-center space-x-1.5 overflow-hidden">
-                    <span className="font-extrabold text-purple-600 flex-shrink-0">Wants →</span>
-                    <span className="truncate font-semibold">{match.user.skills_wanted.join(', ')}</span>
+                  <div className="flex justify-center text-indigo-400/80 my-1">
+                    <span className="text-sm font-bold">⇅</span>
+                  </div>
+                  <div className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">THEY TEACH</div>
+                  <div className="flex flex-wrap gap-1">
+                    {match.skills_they_teach_me.slice(0, 2).map((s) => (
+                      <span key={s} className="bg-purple-50 text-purple-700 px-2 py-0.5 rounded-md text-[10px] font-bold">{s}</span>
+                    ))}
                   </div>
                 </div>
 
-                {/* Action footer */}
-                <div className="flex justify-between items-center border-t border-slate-100 pt-2.5">
-                  <span className="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">
-                    {match.match_score * 10}% Compatible
+                {/* Compatibility Footer */}
+                <div className="flex justify-between items-center">
+                  <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2.5 py-0.5 rounded-full">
+                    {match.match_score * 10}% Match
                   </span>
-                  <div className="flex items-center space-x-1 text-slate-600 hover:text-indigo-600 font-bold text-xs">
+                  <div className="flex items-center space-x-1 text-slate-500 hover:text-indigo-650 font-bold text-[10px]">
                     <span>View Match</span>
                     <ArrowRight className="h-3 w-3" />
                   </div>

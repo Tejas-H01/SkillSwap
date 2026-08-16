@@ -212,7 +212,7 @@ function ChatModal({ swap, onClose, currentUserId }) {
   const handleSend = async (e) => {
     e.preventDefault();
     if (!newMessage.trim() || sending) return;
-    
+
     setSending(true);
     try {
       const res = await axios.post(`/swaps/${swap.id}/messages`, {
@@ -250,7 +250,7 @@ function ChatModal({ swap, onClose, currentUserId }) {
         </div>
 
         {/* Messages */}
-        <div 
+        <div
           ref={messagesContainerRef}
           onScroll={handleScroll}
           className="flex-1 overflow-y-auto p-4 bg-slate-50 flex flex-col gap-3"
@@ -378,7 +378,7 @@ function MeetingSection({ swap, currentUserId, onLinkUpdated, onSwapUpdated }) {
   return (
     <>
       <div className="mt-4 pt-4 border-t border-slate-100 space-y-4">
-        
+
         {/* Chat Section */}
         {!swap.session_concluded && (
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -402,134 +402,134 @@ function MeetingSection({ swap, currentUserId, onLinkUpdated, onSwapUpdated }) {
 
         {/* Meeting Section Container */}
         <div>
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-1.5">
-            <Video className="h-3.5 w-3.5 text-indigo-500" />
-            <span className="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Meeting</span>
-          </div>
-          {swap.session_concluded && (
-            <span className="flex items-center gap-1 text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
-              <Check className="h-3.5 w-3.5" />
-              Session Concluded
-            </span>
-          )}
-        </div>
-
-        {swap.session_concluded ? (
-          /* Concluded State & Feedback Form */
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
-            {!swap.has_rated ? (
-              <form onSubmit={submitRating} className="relative">
-                {showHeart && (
-                  <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/80 backdrop-blur-sm rounded-lg animate-in fade-in duration-150">
-                     <div className="animate-bounce">
-                        <Star className="h-16 w-16 text-amber-400 fill-amber-400 drop-shadow-md" />
-                     </div>
-                  </div>
-                )}
-                
-                <p className="text-sm font-bold text-slate-800 mb-3 text-center">
-                  Leave feedback for {swap.sender_username === swap.receiver_username ? "your partner" : "your partner"}
-                </p>
-                {ratingError && (
-                  <div className="mb-3 text-xs text-red-600 font-semibold text-center">{ratingError}</div>
-                )}
-                
-                <div className="flex justify-center space-x-2 mb-3">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <button
-                      key={star}
-                      type="button"
-                      onClick={() => setRatingStars(star)}
-                      className="focus:outline-none transition-transform active:scale-95"
-                    >
-                      <Star className={`h-8 w-8 ${star <= ratingStars ? 'text-amber-400 fill-amber-400' : 'text-slate-300'}`} />
-                    </button>
-                  ))}
-                </div>
-                <textarea
-                  value={ratingComment}
-                  onChange={(e) => setRatingComment(e.target.value)}
-                  placeholder="How was the session?"
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm h-16 resize-none mb-3"
-                  maxLength={500}
-                />
-                <button
-                  type="submit"
-                  disabled={submittingRating}
-                  className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-bold py-2 rounded-lg text-sm shadow-sm transition-colors"
-                >
-                  {submittingRating ? 'Submitting...' : 'Submit Feedback'}
-                </button>
-              </form>
-            ) : (
-              <div className="flex flex-col items-center justify-center py-4 text-emerald-700">
-                <Star className="h-8 w-8 fill-emerald-500 text-emerald-500 mb-2" />
-                <p className="text-sm font-bold">Feedback Submitted</p>
-                <p className="text-xs text-emerald-600 mt-1">Thank you for your review!</p>
-              </div>
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-1.5">
+              <Video className="h-3.5 w-3.5 text-indigo-500" />
+              <span className="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Meeting</span>
+            </div>
+            {swap.session_concluded && (
+              <span className="flex items-center gap-1 text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
+                <Check className="h-3.5 w-3.5" />
+                Session Concluded
+              </span>
             )}
           </div>
-        ) : currentLink ? (
-          /* Link exists state */
-          <div className="bg-indigo-50 border border-indigo-100 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-2 min-w-0">
-              <div className="bg-white border border-indigo-200 rounded-lg p-1.5 flex-shrink-0">
-                <Video className="h-4 w-4 text-indigo-600" />
+
+          {swap.session_concluded ? (
+            /* Concluded State & Feedback Form */
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              {!swap.has_rated ? (
+                <form onSubmit={submitRating} className="relative">
+                  {showHeart && (
+                    <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/80 backdrop-blur-sm rounded-lg animate-in fade-in duration-150">
+                      <div className="animate-bounce">
+                        <Star className="h-16 w-16 text-amber-400 fill-amber-400 drop-shadow-md" />
+                      </div>
+                    </div>
+                  )}
+
+                  <p className="text-sm font-bold text-slate-800 mb-3 text-center">
+                    Leave feedback for {swap.sender_username === swap.receiver_username ? "your partner" : "your partner"}
+                  </p>
+                  {ratingError && (
+                    <div className="mb-3 text-xs text-red-600 font-semibold text-center">{ratingError}</div>
+                  )}
+
+                  <div className="flex justify-center space-x-2 mb-3">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <button
+                        key={star}
+                        type="button"
+                        onClick={() => setRatingStars(star)}
+                        className="focus:outline-none transition-transform active:scale-95"
+                      >
+                        <Star className={`h-8 w-8 ${star <= ratingStars ? 'text-amber-400 fill-amber-400' : 'text-slate-300'}`} />
+                      </button>
+                    ))}
+                  </div>
+                  <textarea
+                    value={ratingComment}
+                    onChange={(e) => setRatingComment(e.target.value)}
+                    placeholder="How was the session?"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm h-16 resize-none mb-3"
+                    maxLength={500}
+                  />
+                  <button
+                    type="submit"
+                    disabled={submittingRating}
+                    className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-bold py-2 rounded-lg text-sm shadow-sm transition-colors"
+                  >
+                    {submittingRating ? 'Submitting...' : 'Submit Feedback'}
+                  </button>
+                </form>
+              ) : (
+                <div className="flex flex-col items-center justify-center py-4 text-emerald-700">
+                  <Star className="h-8 w-8 fill-emerald-500 text-emerald-500 mb-2" />
+                  <p className="text-sm font-bold">Feedback Submitted</p>
+                  <p className="text-xs text-emerald-600 mt-1">Thank you for your review!</p>
+                </div>
+              )}
+            </div>
+          ) : currentLink ? (
+            /* Link exists state */
+            <div className="bg-indigo-50 border border-indigo-100 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="bg-white border border-indigo-200 rounded-lg p-1.5 flex-shrink-0">
+                  <Video className="h-4 w-4 text-indigo-600" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-indigo-900">Google Meet</p>
+                  <p className="text-[10px] text-indigo-500 font-semibold">Meeting link added</p>
+                </div>
               </div>
-              <div className="min-w-0">
-                <p className="text-xs font-bold text-indigo-900">Google Meet</p>
-                <p className="text-[10px] text-indigo-500 font-semibold">Meeting link added</p>
+              <div className="flex flex-wrap items-center gap-2 flex-shrink-0 justify-end">
+                <button
+                  onClick={handleJoin}
+                  className="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition-colors"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  Join
+                </button>
+                <button
+                  onClick={() => setModalOpen(true)}
+                  className="flex items-center gap-1.5 bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" />
+                  Change Link
+                </button>
+                <button
+                  onClick={() => setEndModalOpen(true)}
+                  className="flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition-colors"
+                >
+                  <X className="h-3.5 w-3.5" />
+                  End Session
+                </button>
               </div>
             </div>
-            <div className="flex flex-wrap items-center gap-2 flex-shrink-0 justify-end">
-              <button
-                onClick={handleJoin}
-                className="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition-colors"
-              >
-                <ExternalLink className="h-3.5 w-3.5" />
-                Join
-              </button>
+          ) : (
+            /* Empty state */
+            <div className="bg-slate-50 border border-dashed border-slate-200 rounded-xl p-4 text-center">
+              <Video className="h-5 w-5 text-slate-300 mx-auto mb-1.5" />
+              <p className="text-xs font-semibold text-slate-500">No meeting link added yet.</p>
+              <p className="text-[10px] text-slate-400 mt-0.5 mb-3">
+                Create a Google Meet and add the link so both participants can join.
+              </p>
               <button
                 onClick={() => setModalOpen(true)}
-                className="flex items-center gap-1.5 bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-xs font-bold shadow-sm transition-colors"
               >
-                <RefreshCw className="h-3.5 w-3.5" />
-                Change Link
-              </button>
-              <button
-                onClick={() => setEndModalOpen(true)}
-                className="flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition-colors"
-              >
-                <X className="h-3.5 w-3.5" />
-                End Session
+                <Video className="h-3.5 w-3.5" />
+                Create Meet Link
               </button>
             </div>
-          </div>
-        ) : (
-          /* Empty state */
-          <div className="bg-slate-50 border border-dashed border-slate-200 rounded-xl p-4 text-center">
-            <Video className="h-5 w-5 text-slate-300 mx-auto mb-1.5" />
-            <p className="text-xs font-semibold text-slate-500">No meeting link added yet.</p>
-            <p className="text-[10px] text-slate-400 mt-0.5 mb-3">
-              Create a Google Meet and add the link so both participants can join.
-            </p>
-            <button
-              onClick={() => setModalOpen(true)}
-              className="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-xs font-bold shadow-sm transition-colors"
-            >
-              <Video className="h-3.5 w-3.5" />
-              Create Meet Link
-            </button>
-          </div>
-        )}
+          )}
 
-        {/* Success toast */}
-        {toast && (
-          <div className="mt-2 bg-green-50 border border-green-200 text-green-700 text-xs font-semibold px-3 py-2 rounded-lg">
-            {toast}
-          </div>
-        )}
+          {/* Success toast */}
+          {toast && (
+            <div className="mt-2 bg-green-50 border border-green-200 text-green-700 text-xs font-semibold px-3 py-2 rounded-lg">
+              {toast}
+            </div>
+          )}
         </div>{/* end Meeting Section Container */}
       </div>
 
@@ -540,7 +540,7 @@ function MeetingSection({ swap, currentUserId, onLinkUpdated, onSwapUpdated }) {
           onSaved={handleSaved}
         />
       )}
-      
+
       {endModalOpen && (
         <EndSessionModal
           onClose={() => setEndModalOpen(false)}
@@ -548,7 +548,7 @@ function MeetingSection({ swap, currentUserId, onLinkUpdated, onSwapUpdated }) {
           loading={concluding}
         />
       )}
-      
+
       {chatModalOpen && (
         <ChatModal
           swap={swap}
@@ -646,17 +646,15 @@ export default function SwapsPage() {
         <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200">
           <button
             onClick={() => setActiveTab('incoming')}
-            className={`px-4 py-2 rounded-lg font-bold text-sm transition-all ${
-              activeTab === 'incoming' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-950'
-            }`}
+            className={`px-4 py-2 rounded-lg font-bold text-sm transition-all ${activeTab === 'incoming' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-950'
+              }`}
           >
             Incoming Requests
           </button>
           <button
             onClick={() => setActiveTab('sent')}
-            className={`px-4 py-2 rounded-lg font-bold text-sm transition-all ${
-              activeTab === 'sent' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-950'
-            }`}
+            className={`px-4 py-2 rounded-lg font-bold text-sm transition-all ${activeTab === 'sent' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-950'
+              }`}
           >
             Sent Requests
           </button>
@@ -669,11 +667,10 @@ export default function SwapsPage() {
           <button
             key={s}
             onClick={() => setStatusFilter(s)}
-            className={`px-4 py-2 text-sm font-semibold border-b-2 transition-all capitalize ${
-              statusFilter === s
+            className={`px-4 py-2 text-sm font-semibold border-b-2 transition-all capitalize ${statusFilter === s
                 ? 'border-indigo-600 text-indigo-700'
                 : 'border-transparent text-slate-500 hover:text-slate-900'
-            }`}
+              }`}
           >
             {s}
           </button>
